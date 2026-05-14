@@ -43,3 +43,5 @@ Requires `playwright-chromium` (installed as a dev dep).
 - **"Why Grep Beat Embeddings" (Augment / jxnl)** — [jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/](https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/)
 - **Boris Cherny on Latent Space (May 2025)** — Agentic search beats RAG: *"outperformed everything, by a lot"*
 - **Andrew Ng's The Batch** — [deeplearning.ai/the-batch/](https://www.deeplearning.ai/the-batch/)
+- **Every** — [every.to](https://every.to) (free newsletter + paid bundle including Monologue and other apps)
+- **Monologue** — [every.to/monologue](https://every.to/monologue) (smart dictation that LLM-cleans your stream-of-consciousness before it hits the AI)

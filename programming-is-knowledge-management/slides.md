@@ -231,7 +231,7 @@ layout: default
 
 - **TestFlight skill** -- one skill now ships every iOS app in the portfolio. Auto-detects scheme, bumps build, archives, uploads.
 - **Test-validity skill** -- catches "tests that pass for the wrong reasons" (mocked values, trivial round-trips, false coverage)
-- **iOS landing-page skill** -- spins up `<app>.vibe2viable.com` end-to-end: Astro pages, subdomain config, privacy policy, terms
+- **iOS landing-page skill** -- spins up `<app>.<my-domain>.com` end-to-end: Astro pages, subdomain config, privacy policy, terms
 
 ### The pattern
 
@@ -242,7 +242,7 @@ Example one: I have one TestFlight deployment skill that ships every iOS app in 
 
 Example two: a test-validity skill. I'll come back to this in the sprinkles section, but the short version is that agents will write tests that pass for the wrong reasons, and this skill catches them before they land.
 
-Example three: an iOS landing-page skill. I say "this app needs a marketing page" and it scaffolds the whole thing -- Astro page, privacy policy, terms of service, DNS config.
+Example three: an iOS landing-page skill. I say "this app needs a marketing page" and it scaffolds the whole thing on a subdomain of my landing-page host -- Astro page, privacy policy, terms of service, DNS config.
 
 The pattern is always the same: figure it out once, encode it, reuse across N projects. That's the compound part.
 -->
@@ -482,6 +482,32 @@ The point isn't which rung you pick. It's that you think about the blast radius 
 layout: default
 ---
 
+# Talk to AI at Thought-Speed
+
+> *The unedited version of your thinking is the version AI needs.*
+
+- Typing forces you to edit as you go -- that's slow, and you lose half the context
+- Dictation matches the speed of thought. You ramble, you correct yourself, you trail off -- and the tool cleans it up before it hits the AI
+- I use **[Monologue](https://every.to/monologue)** (from Every) for personal projects: it runs transcription through an LLM that strips ums, rewrites mid-sentence corrections, tightens phrasing
+- Output: your raw intent + reasoning, in a form the AI can actually use
+- Hidden compounding effect: you share **3x the context** you'd have patience to type -- every downstream response gets better
+
+<!--
+This one might be the single biggest productivity boost I've added in the last year, and it has nothing to do with the models.
+
+Typing forces you to edit as you think. You start a sentence, decide it's wrong, backspace, retype. By the time the AI sees your message, you've collapsed three thoughts into one terse line -- and the AI is now guessing at the reasoning behind it.
+
+Dictation flips that. You talk at the speed you think. You correct yourself out loud. You go on tangents. And then a smart dictation tool -- not the OS-level voice-to-text, but one that runs the transcription through an LLM -- cleans it up before the AI ever sees it. Ums get stripped. "Actually no, scratch that, do X instead" becomes just "do X." Mid-sentence reversals get rewritten.
+
+I use Monologue, from Every -- same folks behind the "compound engineering" framing I mentioned earlier. The compounding here is similar: less friction means more context shared, which means better outputs.
+
+Transition: Speaking of Every, that's a good segue to staying current.
+-->
+
+---
+layout: default
+---
+
 # Staying Current
 
 ### The daily-use rule
@@ -495,9 +521,10 @@ Use it daily. Personal Claude Code sub + at work where you can. Spin up new tool
 - **Jeffrey Emanuel** -- token-maximalist workflows, lots of skills
 - **Andrew Ng** -- fundamentals, courses, industry perspective
 
-### Newsletter
+### Newsletters
 
-Andrew Ng's *The Batch* (DeepLearning.AI) -- free, plus their courses for depth
+- **[Every](https://every.to)** -- free newsletter + paid bundle. Bundle includes their apps (Monologue is one), plus paid columns from sharp practitioners
+- **[The Batch](https://www.deeplearning.ai/the-batch/)** (Andrew Ng / DeepLearning.AI) -- free weekly summary + free courses for depth
 
 ### New features to play with
 
@@ -510,7 +537,7 @@ First rule: use it daily. I have a personal Claude Code subscription and I use i
 
 X follows that have been consistently valuable: Andrej Karpathy for big-picture thinking and research. Boris Cherny, who built Claude Code, for the nuts and bolts of agentic coding. Jeffrey Emanuel, who pushes token-maximalist workflows and publishes a lot of skills. Andrew Ng for bridging research and practice.
 
-One newsletter: The Batch from DeepLearning.AI. Andrew Ng writes it, it's free, and it's the most efficient weekly summary of what's happening in AI. Their courses are good for depth when you want to go deeper on a topic.
+Two newsletters I keep coming back to. Every -- which we just mentioned for Monologue and the compound engineering framing -- has a free newsletter that covers AI tooling and model capabilities. They also have a paid bundle that includes Monologue and their other apps. Worth the price if you live in this world. The Batch, from Andrew Ng's DeepLearning.AI, is free, weekly, and the most efficient summary of what's happening in AI. Their courses are good for depth.
 
 New features worth playing with right now: goals in Claude Code and Codex, where the model keeps working toward an objective across stops. /loop and /schedule for cron-style agentic work. The open-source heartbeat patterns that are emerging.
 

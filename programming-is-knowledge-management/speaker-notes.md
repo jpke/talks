@@ -128,16 +128,25 @@ Full talking-points script for each slide. Conversational tone, first-person. Ai
 - For parallel projects, I use separate terminal tabs with separate Claude Code instances, each pointed at a different project. Knowledge-base repos get mapped in as read-only context. Clean separation.
 - The point isn't which rung you pick. It's that you think about the blast radius before giving an agent write access to your machine.
 
-## Slide 17 — Staying Current (~1 min)
+## Slide 17 — Talk to AI at Thought-Speed (~1 min)
+
+- This one might be the single biggest productivity boost I've added in the last year, and it has nothing to do with the models.
+- Typing forces you to edit as you think. You start a sentence, decide it's wrong, backspace, retype. By the time the AI sees your message, you've collapsed three thoughts into one terse line — and the AI is now guessing at the reasoning behind it.
+- Dictation flips that. You talk at the speed you think. You correct yourself out loud. You go on tangents. And then a smart dictation tool — not the OS-level voice-to-text, but one that runs the transcription through an LLM — cleans it up before the AI ever sees it. Ums get stripped. "Actually no, scratch that, do X instead" becomes just "do X." Mid-sentence reversals get rewritten.
+- I use Monologue, from Every — same folks behind the "compound engineering" framing I mentioned earlier. The compounding here is similar: less friction means more context shared, which means better outputs.
+
+*(transition: Speaking of Every, that's a good segue to staying current.)*
+
+## Slide 18 — Staying Current (~1 min)
 
 - First rule: use it daily. I have a personal Claude Code subscription and I use it for side projects every day. At work where I can. When a new tool ships — like OpenCode — I spin it up on an EC2 instance the same week, just to understand how it works.
 - X follows that have been consistently valuable: Andrej Karpathy for big-picture thinking and research. Boris Cherny, who built Claude Code, for the nuts and bolts of agentic coding. Jeffrey Emanuel, who pushes token-maximalist workflows and publishes a lot of skills. Andrew Ng for bridging research and practice.
-- One newsletter: The Batch from DeepLearning.AI. Andrew Ng writes it, it's free, and it's the most efficient weekly summary of what's happening in AI. Their courses are good for depth when you want to go deeper on a topic.
+- Two newsletters I keep coming back to. Every — which we just mentioned for Monologue and the compound engineering framing — has a free newsletter that covers AI tooling and model capabilities. They also have a paid bundle that includes Monologue and their other apps. Worth the price if you live in this world. The Batch, from Andrew Ng's DeepLearning.AI, is free, weekly, and the most efficient summary of what's happening in AI. Their courses are good for depth.
 - New features worth playing with right now: goals in Claude Code and Codex, where the model keeps working toward an objective across stops. `/loop` and `/schedule` for cron-style agentic work. The open-source heartbeat patterns that are emerging.
 
 *(transition: Let me wrap up.)*
 
-## Slide 18 — Takeaways (~1 min)
+## Slide 19 — Takeaways (~1 min)
 
 - Five things to take home.
 - One: the unit of work has moved up a level. It's not code anymore — it's plans, skills, specs, and context. The code is the output, not the input.
