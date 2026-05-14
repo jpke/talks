@@ -129,7 +129,7 @@ layout: two-cols
 
 # Two Flavors of Sub-Agent
 
-## Generalized + Tiered
+### Generalized + Tiered
 
 - Haiku / Sonnet / Opus pools
 - Orchestrator briefs them with full context for a specific task
@@ -139,7 +139,7 @@ layout: two-cols
 
 <div class="pt-12">
 
-## Specialized Personas
+### Specialized Personas
 
 - Strategist, Critic, Growth, Technical, Legal, Product
 - Same problem, different lenses -- they disagree with each other by design
@@ -206,7 +206,7 @@ layout: default
 
 # The Skill Lifecycle
 
-- **Pull from upstream** when relevant -- vet for safety first (I sometimes have Gemini CLI cross-check, since the free tier makes second opinions cheap)
+- **Pull from upstream** when relevant -- vet for safety first (a second model cross-check is cheap)
 - **Have the agent write its own** skill, sometimes inspired by upstream
 - **Skills evolve** as I figure things out: TestFlight workflow, Swift patterns, security checks, ASO metadata, reusable implementation patterns
 - **Periodically prune and consolidate** -- have an agent do it; sprawl is the enemy
@@ -377,8 +377,6 @@ layout: default
 
 </div>
 
-<v-click>
-
 | Tool | Strategy |
 |---|---|
 | Claude Code | Agentic grep (no index) |
@@ -388,30 +386,6 @@ layout: default
 | Copilot | Custom-trained embedding RAG + agent |
 | Cursor | Local vector index (tree-sitter + Turbopuffer) |
 
-</v-click>
-
-```mermaid
-flowchart LR
-    subgraph RAG["Vector RAG"]
-        R1["Index codebase<br/>at open"] --> R2["Embed query"]
-        R2 --> R3["Top-k similar chunks"]
-        R3 --> R4["Stuff into prompt"]
-    end
-    subgraph Grep["Agentic grep"]
-        G1["Model reads<br/>directory listing"] --> G2["Grep / glob / read"]
-        G2 --> G3["Follow leads<br/>iteratively"]
-        G3 --> G2
-    end
-```
-
-**My take:** point agents at folders, let them grep. Skills + a living spec beat vector indexes for most work.
-
-<div class="text-xs opacity-70">
-
-Interesting middle ground: **Greptile** (YC W24) -- translates code to NL before embedding, builds a code graph on top. Worth watching for monorepo scale.
-
-</div>
-
 <!--
 Quick terminology check, because these terms get muddled. "Vector search" and "embedding search" are the same thing. "Semantic search" is the goal, not the method -- you can get semantic results without vectors. "Hybrid" means BM25 plus vectors. Re-ranking is post-retrieval, not retrieval.
 
@@ -420,7 +394,37 @@ Here's what's interesting: look at the major AI coding tools in 2026. Claude Cod
 Cursor is the notable outlier -- they built a local vector index with tree-sitter and Turbopuffer. Copilot uses a custom-trained embedding model plus an agent.
 
 Boris Cherny, who created Claude Code, said on the Latent Space podcast that Anthropic tried RAG internally and dropped it. Agentic search "outperformed everything, by a lot."
+-->
 
+---
+layout: default
+---
+
+# How Agents Actually Find Code
+
+```mermaid {scale: 0.5}
+flowchart LR
+    subgraph RAG["Vector RAG"]
+        R1["Index codebase"] --> R2["Embed query"]
+        R2 --> R3["Top-k chunks"]
+        R3 --> R4["Stuff into prompt"]
+    end
+    subgraph Grep["Agentic grep"]
+        G1["List directory"] --> G2["Grep / read"]
+        G2 --> G3["Follow leads"]
+        G3 --> G2
+    end
+```
+
+**My take:** point agents at folders, let them grep. Skills + a living spec beat vector indexes for most work.
+
+<div class="text-xs opacity-70">
+
+Middle ground: **Greptile** (YC W24) -- NL-translates code before embedding + code graph. Watch for monorepo scale.
+
+</div>
+
+<!--
 The interesting middle ground is Greptile -- a YC company that translates code to natural language before embedding and builds a code graph on top. That's worth watching, especially at monorepo scale where grep gets slow.
 
 My take: for most projects, point agents at folders and let them grep. Skills plus a living spec beat vector indexes because the knowledge is pre-curated, not retrieved on the fly.
@@ -512,7 +516,7 @@ layout: default
 
 ### The daily-use rule
 
-Use it daily. Personal Claude Code sub + at work where you can. Spin up new tools when they ship -- I installed OpenCode on an EC2 the week it dropped.
+Use it daily. Personal Claude Code sub + at work where you can. Spin up new tools when they ship.
 
 ### X follows
 
@@ -523,13 +527,13 @@ Use it daily. Personal Claude Code sub + at work where you can. Spin up new tool
 
 ### Newsletters
 
-- **[Every](https://every.to)** -- free newsletter + paid bundle. Bundle includes their apps (Monologue is one), plus paid columns from sharp practitioners
-- **[The Batch](https://www.deeplearning.ai/the-batch/)** (Andrew Ng / DeepLearning.AI) -- free weekly summary + free courses for depth
+- **[Every](https://every.to)** -- free newsletter + paid bundle (includes Monologue + sharp practitioners)
+- **[The Batch](https://www.deeplearning.ai/the-batch/)** -- free weekly summary from DeepLearning.AI; courses for depth
 
 ### New features to play with
 
-- Claude Code and Codex **goals** (model keeps working toward an objective across stops)
-- `/loop` and `/schedule` (cron-style agentic work)
+- **Goals** (Claude Code + Codex) -- model works toward an objective across stops
+- **`/loop` and `/schedule`** -- cron-style agentic work
 - Open-source heartbeat patterns
 
 <!--
