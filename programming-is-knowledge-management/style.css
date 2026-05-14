@@ -1,0 +1,8 @@
+/* Hide Slidev's "Go to slide" jump dialog.
+   In dev mode its autocomplete list overflows and stays visible on the
+   right edge of the viewport even when the dialog itself is positioned
+   off-screen (top: -80px). We don't use the digit-key jump-to-slide
+   feature, so this is a global suppression. */
+#slidev-goto-dialog {
+  display: none !important;
+}
