@@ -29,11 +29,25 @@ npm run export
 
 Requires `playwright-chromium` (installed as a dev dep).
 
+## Diagrams
+
+Diagrams are pre-rendered to PNG (instead of inline Mermaid) so they always display regardless of browser/extension quirks. Sources live in `assets/diagrams/*.mmd`; rendered images sit alongside them as `*.png`.
+
+To regenerate the PNGs after editing a `.mmd` source:
+
+```bash
+npm run diagrams
+```
+
+This uses `@mermaid-js/mermaid-cli` (installed as a dev dep) to re-render every diagram.
+
 ## Files
 
 - **`slides.md`** — the deck source, in Slidev markdown format
 - **`speaker-notes.md`** — full talking-points script as a separate reference (inline presenter notes are also embedded in `slides.md` as HTML comments)
-- **`package.json`** — Slidev + theme deps
+- **`style.css`** — global style overrides (currently hides Slidev's stuck goto-dialog in dev mode)
+- **`assets/diagrams/`** — `.mmd` sources + pre-rendered `.png` diagrams
+- **`package.json`** — Slidev + theme deps + mermaid-cli for diagram rendering
 
 ## References
 
@@ -45,3 +59,4 @@ Requires `playwright-chromium` (installed as a dev dep).
 - **Andrew Ng's The Batch** — [deeplearning.ai/the-batch/](https://www.deeplearning.ai/the-batch/)
 - **Every** — [every.to](https://every.to) (free newsletter + paid bundle including Monologue and other apps)
 - **Monologue** — [every.to/monologue](https://every.to/monologue) (smart dictation that LLM-cleans your stream-of-consciousness before it hits the AI)
+- **Dan Shipper / Every** — "gardener vs. sculptor" framing for working with AI ([every.to](https://every.to))

@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build --base /talks/programming-is-knowledge-management/",
-    "export": "slidev export"
+    "export": "slidev export",
+    "diagrams": "for d in orchestrator living-spec rag-vs-grep; do mmdc -i \"assets/diagrams/$d.mmd\" -o \"assets/diagrams/$d.png\" -w 1600 -H 900 -s 2 -b transparent; done"
   },
   "dependencies": {
     "@slidev/cli": "^0.50.0",
     "@slidev/theme-seriph": "^0.25.0",
     "playwright-chromium": "^1.49.0"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.15.0"
   }
 }

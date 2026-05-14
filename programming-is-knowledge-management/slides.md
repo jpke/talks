@@ -48,7 +48,34 @@ Now most of my time goes to planning, curating context, and reviewing output. I'
 
 That reframing -- from "I write code" to "I manage the knowledge that produces code" -- is the thread through this entire talk.
 
-Transition: So what does "coding through agents" actually look like in practice? Let me show you the orchestrator pattern.
+Transition: Before we get into mechanics, one more mental model that makes the rest of this stick.
+-->
+
+---
+layout: center
+---
+
+# Gardener, Not Sculptor
+
+> *Steer growth. Prune ruthlessly. Don't carve from marble.*
+
+- The sculptor mental model: hold the full vision, execute precisely, every chip intentional
+- The gardener mental model: **the AI generates the substance** -- you set direction, redirect, prune
+- Your job: high-level intent, taste, alignment checks -- not the chisel strokes
+- Credit: Dan Shipper / Every -- a framing that's stuck with me
+
+<!--
+This is the mental model that unlocked everything else for me. Credit to Dan Shipper at Every who wrote about this -- gardening vs. sculpting.
+
+The sculptor mental model is what we used to do as engineers. You hold the entire design in your head, you start with a blank file, and every line you write is a deliberate chip off the marble. The output is exactly what was in your head, because YOU put it there.
+
+The gardener mental model is what works with AI. The AI is doing the actual generating -- producing the code, the tests, the docs, the implementation. Your job is to set direction, watch what grows, redirect when it goes sideways, and prune ruthlessly. You're cultivating, not carving.
+
+Practically, this means most of your value isn't in the chisel strokes anymore. It's in the higher-level work: what should we build, what's "good" look like, does this output align with the goal. Taste, intent, alignment. The AI handles the substance.
+
+Every slide in the rest of this deck is downstream of this shift in mindset. Orchestrator pattern is gardening at the model level. Skills are gardening at the knowledge level. Specs are gardening at the planning level.
+
+Transition: So what does gardening look like in practice? Let's start with the orchestrator pattern.
 -->
 
 ---
@@ -62,16 +89,7 @@ layout: default
 - Sub-agents = workers: they execute, research, implement
 - Persona subs bring different lenses to the same problem
 
-```mermaid
-flowchart TD
-    O["Orchestrator (Opus 4.7)<br/>plans / reviews / talks to me"] --> H["Haiku sub<br/>trivial + mechanical"]
-    O --> S["Sonnet sub<br/>standard implementation"]
-    O --> X["Opus sub<br/>gnarly debugging + planning"]
-    O -."persona lens".-> P1["Strategist"]
-    O -."persona lens".-> P2["Critic"]
-    O -."persona lens".-> P3["Technical"]
-    O -."persona lens".-> P4["Legal"]
-```
+<img src="./assets/diagrams/orchestrator.png" class="mx-auto max-h-64" alt="Orchestrator fans out to tiered worker subs and persona subs" />
 
 <!--
 Here's the mental model. One frontier model sits in my main conversation thread -- that's the orchestrator. It plans, reviews, talks to me. It never touches implementation directly.
@@ -340,16 +358,7 @@ layout: default
   - Archive the feature folder
 - Adds: human approval gate + native Claude Code sub-agent parallel waves
 
-```mermaid
-flowchart LR
-    A["Intent"] --> B["Shaping<br/>questions"]
-    B --> C["Feature spec<br/>+ delta-specs<br/>ADDED / MODIFIED / REMOVED"]
-    C --> D["Execution<br/>parallel sub-agent waves"]
-    D --> E["Sync deltas →<br/>system spec"]
-    E --> F["Archive<br/>feature folder"]
-    E --> G["specs/system/<br/>living architecture"]
-    G -."feeds future planning".-> A
-```
+<img src="./assets/diagrams/living-spec.png" class="mx-auto max-h-56" alt="Living spec lifecycle: intent to delta-specs to sync to archive, with living architecture feeding future planning" />
 
 <!--
 Individual feature specs are useful, but they rot fast. A week later, the spec says one thing and the code says another.
@@ -402,19 +411,12 @@ layout: default
 
 # How Agents Actually Find Code
 
-```mermaid {scale: 0.5}
-flowchart LR
-    subgraph RAG["Vector RAG"]
-        R1["Index codebase"] --> R2["Embed query"]
-        R2 --> R3["Top-k chunks"]
-        R3 --> R4["Stuff into prompt"]
-    end
-    subgraph Grep["Agentic grep"]
-        G1["List directory"] --> G2["Grep / read"]
-        G2 --> G3["Follow leads"]
-        G3 --> G2
-    end
-```
+<div class="mt-4">
+  <div class="text-sm opacity-70 mb-1">Vector RAG</div>
+  <img src="./assets/diagrams/rag.png" class="mx-auto mb-4 max-h-20" alt="Vector RAG: index codebase, embed query, top-k chunks, stuff into prompt" />
+  <div class="text-sm opacity-70 mb-1">Agentic grep</div>
+  <img src="./assets/diagrams/grep.png" class="mx-auto max-h-20" alt="Agentic grep: list directory, grep / read, follow leads (looping)" />
+</div>
 
 **My take:** point agents at folders, let them grep. Skills + a living spec beat vector indexes for most work.
 

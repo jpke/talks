@@ -1,0 +1,8 @@
+flowchart LR
+    A["Intent"] --> B["Shaping<br/>questions"]
+    B --> C["Feature spec<br/>+ delta-specs<br/>ADDED / MODIFIED / REMOVED"]
+    C --> D["Execution<br/>parallel sub-agent waves"]
+    D --> E["Sync deltas →<br/>system spec"]
+    E --> F["Archive<br/>feature folder"]
+    E --> G["specs/system/<br/>living architecture"]
+    G -."feeds future planning".-> A
