@@ -3,7 +3,7 @@ theme: seriph
 title: Becoming an Agentic Engineer
 info: |
   ## A 15-20 min lightning talk on AI-assisted development
-  Lessons from a year of working through agents.
+  Insights from a year of working through agents.
 class: text-center
 highlighter: shiki
 lineNumbers: false
@@ -15,10 +15,10 @@ mdc: true
 
 # Becoming an Agentic Engineer
 
-*Lessons from a year of AI-assisted development*
+*Insights from a year of AI-assisted development*
 
 <div class="pt-12">
-  <span class="opacity-70">JP -- May 2026</span>
+  <span class="opacity-70">JP Earnest -- May 2026</span>
 </div>
 
 <!--
@@ -45,9 +45,8 @@ layout: default
 
 <div class="mt-8">
 
-- The job used to be writing syntax
-- Now: planning, taste, shaping intent, supervising output
-- This deck = the workflow and patterns that compound
+- **Before:** development work was largely writing syntax
+- **Now:** planning, taste, shaping intent, supervising output
 
 </div>
 
@@ -58,43 +57,107 @@ A year ago I was writing most of my code by hand and using AI for autocomplete a
 
 That reframing -- from "I write code" to "I direct the work that produces code" -- is the thread through this entire talk.
 
-Transition: Before we get into mechanics, one more mental model that makes the rest of this stick.
+Transition: Once you cross that threshold, the old bottleneck disappears -- and a new one shows up in its place.
 -->
 
 ---
 layout: default
 ---
 
-# Gardener, Not Sculptor
+# North Star: Agent-First Mindset
 
-> *Steer growth. Prune ruthlessly. Don't carve from marble.*
+<div class="mt-4">
+
+- **Do as much as possible *through* agents** -- direct, don't implement
+- **Talk, don't type** -- dictation as the primary input
+- **Plan together, then unleash** -- iterate with the agent on intent + trade-offs; check in at inflection points, not every step
+- **Compound the setup** -- skills, specs, and context build on each other so each project bootstraps the next
+
+</div>
+
+<div class="mt-6 text-sm opacity-70">
+
+> *"Be lazier -- figure out the way the agent can do the things that are toilsome."*
+> <span class="block">-- Trenton Bricken (Anthropic), [Dwarkesh Podcast: "How Does Claude 4 Think?"](https://www.dwarkesh.com/p/sholto-trenton-2), May 2025</span>
+
+</div>
+
+<!--
+That's the macro shift. Here's how I've internalized it as a personal operating goal: agent-first mindset.
+
+What that means in practice: every time I sit down to work, I ask "can the agent do this?" before doing it myself. The answer is yes more often than my instinct says, and the gap between my instinct and reality is where the productivity is hiding.
+
+Talk, don't type. Dictation gives me roughly the speed of thought, which means I can share full context with the agent in the time it would take me to compose a terse one-line prompt. More on this later.
+
+Plan together, then unleash. Work *with* the agent on intent, ask it to surface trade-offs, iterate on the plan. When the plan is good, let it run, and check in at inflection points -- things that cost money, things that are hard to reverse -- not every implementation step.
+
+Compound the setup. The goal isn't just to ship today's project. It's to make every project make the next one easier. Skills, specs, and structured context are how that happens. We'll dig into each.
+
+There's a quote that captures this from Trenton Bricken at Anthropic on the Dwarkesh AMA: critically think about what you're doing, ask what an AI could be better at, and try it. Be willing to find out. That mindset matters more than any specific tool.
+
+Transition: One more mental model before we get into mechanics.
+-->
+
+---
+layout: default
+---
+
+# Be the Gardener
+
+> *Steer growth. Prune ruthlessly.*
 
 <div class="mt-8">
 
-- The sculptor mental model: hold the full vision, execute precisely, every chip intentional
-- The gardener mental model: **the AI generates the substance** -- you set direction, redirect, prune
-- Your job: high-level intent, taste, alignment checks -- not the chisel strokes
+- **The AI generates the substance** -- you set direction, shape, prune
+- Your job: high-level intent, taste, alignment checks
+- Value now comes from how well you **allocate intelligence** -- not from what you personally produce
 
 </div>
 
 <div class="mt-8 text-sm opacity-70">
 
-Credit: Dan Shipper / Every
+Credit: Dan Shipper / Every -- ["Seeing Creativity Like a Language Model"](https://every.to/chain-of-thought/seeing-creativity-like-a-language-model) (the *allocation economy*)
 
 </div>
 
 <!--
-This is the mental model that unlocked everything else for me. Credit to Dan Shipper at Every who wrote about this -- gardening vs. sculpting.
+This is the mental model that unlocks everything else. Credit to Dan Shipper at Every who wrote about it -- gardening vs. sculpting.
 
 The sculptor mental model is what we used to do as engineers. You hold the entire design in your head, you start with a blank file, and every line you write is a deliberate chip off the marble. The output is exactly what was in your head, because YOU put it there.
 
-The gardener mental model is what works with AI. The AI is doing the actual generating -- producing the code, the tests, the docs, the implementation. Your job is to set direction, watch what grows, redirect when it goes sideways, and prune ruthlessly. You're cultivating, not carving.
+The gardener mental model is what works with AI. The AI is doing the actual generating -- producing the code, the tests, the docs, the implementation. Your job is to set direction, watch what grows, shape it when it goes sideways, and prune ruthlessly. You're cultivating, not carving.
 
-Practically, this means most of your value isn't in the chisel strokes anymore. It's in the higher-level work: what should we build, what's "good" look like, does this output align with the goal. Taste, intent, alignment. The AI handles the substance.
+Shipper's framing of the *allocation economy* sharpens this: in a knowledge economy you got paid for what you knew; in an allocation economy you get paid for how well you portion out intelligence as a resource. The output is downstream of the allocation decisions.
 
 Every slide in the rest of this deck is downstream of this shift in mindset. Orchestrator pattern is gardening at the model level. Skills are gardening at the knowledge level. Specs are gardening at the planning level.
 
-Transition: So what does gardening look like in practice? Let's start with the orchestrator pattern.
+Transition: That also surfaces a new problem -- one you only notice after the old bottleneck is gone.
+-->
+
+---
+layout: default
+---
+
+# The New Bottleneck
+
+> *From "can I build this?" to "should I build this, and in what order?"*
+
+<div class="mt-8">
+
+- AI gives enough leverage to start more projects than you can **review and finish**
+- Implementation speed is no longer the gating factor
+- **Decision-making and review** is now the constraint
+
+</div>
+
+<!--
+Once you cross the threshold where the AI is doing most of the implementation, the old bottleneck disappears -- and a new one immediately takes its place.
+
+A year ago, my limiting factor was implementation speed. How fast could I write the code, debug it, ship it. AI tools removed that constraint almost entirely. Which is great -- except that what's left is now harder. I can start more projects than I can review and finish. I can spin up more work than I have judgment to evaluate. The constraint moved from "can I build this?" to "should I build this, and in what order?"
+
+That's the line worth internalizing. Decision-making and review become the constraint. Everything in the rest of this deck -- skills, specs, context engineering, dictation, verification surfaces -- reads as a response to that constraint, not the old one. Most of it is about removing friction from the *decision-making* layer, not the typing layer.
+
+Transition: With that frame in place, let's get into mechanics. The first one is the pattern I run all day.
 -->
 
 ---
@@ -104,7 +167,7 @@ layout: default
 # The Orchestrator Pattern
 
 - One frontier model in the main thread = **orchestrator** (Opus 4.7 / equivalent)
-- It plans, reviews, converses -- never does the grunt work itself
+- It plans, reviews, delegates -- never does the grunt work itself
 - Sub-agents = workers: they execute, research, implement
 - Persona subs bring different lenses to the same problem
 
@@ -142,7 +205,7 @@ layout: default
 </v-click>
 <v-click>
 
-- **Opus** -- gnarly architecture, debugging, planning
+- **Opus** -- complex problem-solving: architecture, debugging, planning
 
 </v-click>
 
@@ -186,9 +249,14 @@ layout: two-cols
 
 ### Specialized Personas
 
-- Strategist, Critic, Growth, Technical, Legal, Product
-- Same problem, different lenses -- they disagree with each other by design
-- Use these for **exploring the idea space**
+- e.g. Strategist, Critic, Technical, etc.
+- Same problem, different lenses -- disagree by design
+- Use for **exploring the idea space**
+
+#### Two ways to run them
+
+- **Separate sub-agents** -- parallel, uncorrelated context
+- **In-context personas** -- orchestrator adopts each role (cheaper, lossier)
 
 </div>
 
@@ -204,13 +272,24 @@ The key insight: use generalized agents when you know what to build and need it 
 layout: default
 ---
 
-# Uncorrelated Context
+# Sub-Agents: Why Uncorrelated Context Wins
 
-- Sub-agents run in their own context window
-- Pollution doesn't leak back to the orchestrator
-- Orchestrator stays sharp longer, costs less per turn
+> *"The value is actually the uncorrelated context windows where you have these two context windows that don't know about each other."*
+
+<div class="text-sm opacity-70 -mt-2">
+
+-- Boris Cherny (creator of Claude Code) · [Every / AI & I podcast, May 2025](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
+
+</div>
+
+<div class="mt-6">
+
+- Sub-agents run in their own context window -- pollution doesn't leak back
+- **Different angles, not just less noise:** each sub forms its own view of the problem
 - **Offload anything verbose:** searches, builds, multi-file edits, validation
-- Think of it as memory management -- the orchestrator is your main thread, subs are your worker threads
+- Working-memory management -- keep the orchestrator's context clean
+
+</div>
 
 <!--
 This is the slide that changed how I think about context windows. Sub-agents run in their own context. When one goes on a long search through a codebase, or reads 50 files, or produces verbose output -- that pollution stays in its window, not mine.
@@ -235,14 +314,13 @@ layout: default
 <div class="mt-10">
 
 - The artifact that compounds isn't code -- it's the **knowledge an agent can load on demand**
-- Skills are how I store that knowledge
-- Code is the output. Skills, specs, and curated context are the assets.
+- Skills are how repeatable patterns get stored
 
 </div>
 
 <div class="mt-10 text-sm opacity-70">
 
-Credit: Every / "Compound Engineering"
+Credit: Dan Shipper + Kieran Klaassen / Every -- ["Compound Engineering"](https://every.to/chain-of-thought/compound-engineering-how-every-codes-with-agents) · [Plugin repo](https://github.com/EveryInc/compound-engineering-plugin)
 
 </div>
 
@@ -262,14 +340,8 @@ layout: default
 
 - **Pull from upstream** when relevant -- vet for safety first (a second model cross-check is cheap)
 - **Have the agent write its own** skill, sometimes inspired by upstream
-- **Skills evolve** as patterns emerge: TestFlight workflow, Swift patterns, security checks, ASO metadata, reusable implementations
-- **Periodically prune and consolidate** -- have an agent do it; sprawl is the enemy
-
-<div class="mt-4 text-sm opacity-70">
-
-The real failure mode isn't sprawl -- it's encoding a *bad* pattern confidently. A wrong skill is worse than no skill.
-
-</div>
+- **Codify after the fact:** after working with an agent to figure out a pattern, tell it to encode the workflow as a reusable skill
+- **Periodically prune and consolidate** -- have an agent do it; minimize sprawl
 
 <!--
 Skills aren't static. They have a lifecycle. You pull them from upstream if someone's published something relevant -- but you vet them for safety first. I sometimes have a second model cross-check, since free tiers make second opinions cheap.
@@ -280,24 +352,83 @@ Skills update over time. My TestFlight skill has been through dozens of iteratio
 
 And you prune. Periodically I have an agent audit the skill library and consolidate. Sprawl is the enemy -- if you have three overlapping skills, an agent will load all three and get confused.
 
-Transition: Let me make this concrete.
+Transition: Skills are one way to extend an agent. Let's put them next to the alternatives.
 -->
 
 ---
 layout: default
 ---
 
-# What This Actually Looks Like
+# Extending the Agent: CLIs · MCPs · Skills
 
-- **TestFlight skill** -- one skill now ships every iOS app in the portfolio. Auto-detects scheme, bumps build, archives, uploads.
-- **Test-validity skill** -- catches "tests that pass for the wrong reasons" (mocked values, trivial round-trips, false coverage)
-- **iOS landing-page skill** -- spins up `<app>.<my-domain>.com` end-to-end: Astro pages, subdomain config, privacy policy, terms
+<div class="text-sm leading-tight mt-4">
 
-<div class="mt-10">
+| | Loaded into context | Setup cost | Best for |
+|---|---|---|---|
+| **CLI** | Lazy (`--help` on demand) | Medium | Repeatable workflows the agent invokes via shell |
+| **MCP** | Eager (all tool schemas at startup) | High | Persistent connections, auth, server-side state |
+| **Skill** | Lazy (name + 1-line desc; full body on demand) | Easy | Encoded patterns, decision logic, prompts |
+
+</div>
+
+<div class="mt-6">
+
+- **MCPs bloat context fast** -- one ~5-server setup measured at **~55K tokens** before the first turn ([35x the overhead of equivalent CLIs](https://www.mindstudio.ai/blog/mcp-vs-cli-agentic-workflows-token-overhead-reliability))
+- **Skills and CLIs both stay lean** -- the agent reads them only when relevant
+- Reach for a CLI or skill; use an MCP only when the protocol's persistent connection / auth / state is actually needed
+
+</div>
+
+<div class="mt-2 text-xs opacity-70">
+
+Anthropic's *MCP Tool Search* (2026) adds lazy-loading -- so "MCP = bloat" is becoming less universal. But most servers still ship eager.
+
+</div>
+
+<!--
+Skills are one way to extend an agent, but they sit on a spectrum with two cousins: CLIs and MCPs. Worth grounding the differences because the tradeoffs change how much you can stack before the context window stops working.
+
+CLIs are the lightest weight. You write a script with good --help output, hand it to the agent, and the agent figures out usage on demand. Zero startup cost. The agent only pulls usage info when it actually needs to call the tool.
+
+MCPs -- Model Context Protocol servers -- are the heaviest. By default, all the tool schemas get loaded into context at startup. A typical setup with five MCP servers can eat 50,000+ tokens before you've sent your first message. There's a benchmark that measured MCP at roughly 35x the token overhead of equivalent CLI tools, with reliability dropping as task complexity went up.
+
+Skills sit in the middle but lean toward CLI-like leanness: the registry holds just the name and a one-line description (a few dozen tokens), and the agent pulls the full markdown body only when it decides the skill is relevant. That's why my skill folder can have 40-plus skills and barely cost anything in context.
+
+My default: reach for a CLI or a skill first. Use an MCP only when the protocol's actual features matter -- persistent connections, auth handshakes, server-side state, hosted services. There's a saying that's been going around: MCPs are the hands, skills are the brain, CLIs are the shell.
+
+Caveat worth naming so the talk ages well: Anthropic shipped MCP Tool Search in 2026, which adds lazy-loading to MCP. The bloat critique is becoming less universal -- but most servers still ship eager, so it's the default behavior you'll hit.
+
+Transition: Let me make this concrete with what my actual skill library looks like.
+-->
+
+---
+layout: default
+---
+
+# Example Skills
+
+- **iOS shipping pipeline** (TestFlight + App Store Connect API) -- one skill set ships every app in the portfolio
+- **Test-validity skill** -- catches "tests that pass for the wrong reasons" (mocked values, trivial round-trips)
+- **Code-quality-review** -- language-agnostic systematic review pass on a diff or directory
+- **Excalidraw-diagram** ([upstream](https://github.com/coleam00/excalidraw-diagram-skill) by Cole Medin) -- generate diagram JSON the agent can lay out and refine
+
+<div class="mt-3">
+
+**Others:** playwright-cli · video-montage · gemini-image-gen · render-course-video · iphone-mirroring
+
+</div>
+
+<div class="mt-3">
 
 ### The pattern
 
 Figure it out once. Encode it. Reuse across N projects.
+
+</div>
+
+<div class="mt-3 text-xs opacity-70">
+
+Skills are valuable enough that people sell them: [Jeffrey's Skills.md](https://jeffreys-skills.md/) -- 70+ Claude Code skills on a paid subscription.
 
 </div>
 
@@ -315,50 +446,58 @@ The pattern is always the same: figure it out once, encode it, reuse across N pr
 layout: default
 ---
 
-# Karpathy's LLM Wiki
+# File-System Context
 
-> *"Share ideas, not apps."*
+### Current approach
 
-<div class="mt-8">
+- **Vault** -- personal profile · local agents only
+- **Briefcase** -- business plans, project context, research, writing · safe for remote agents (cloud Claude, OpenClaw, etc.)
+- **Project repos** -- one per app · point back to the Briefcase for cross-project context
+- **Skills folder** -- version-controlled, symlinked into `~/.claude/skills` so every project picks them up
 
-- April 2026 -- Karpathy published a personal "wiki" maintained by an LLM, not a human
-- Source: [karpathy/llmwiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (April 2026)
-- Three layers:
-  - `/raw` -- immutable source material
-  - `/wiki` -- LLM-curated markdown with cross-links
-  - Schema / constitution file -- governs how the LLM organizes and updates
-- Compounds knowledge instead of re-deriving via RAG every session
-- I haven't built mine yet -- on the roadmap. Skills are the smaller cousin of this idea.
+<div class="mt-4">
+
+### Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+
+- Markdown that an **LLM curates** and an agent can `grep` or click through
+- Three layers: `/raw` source material · `/wiki` LLM-curated cross-linked pages · a schema/constitution file
 
 </div>
 
 <!--
-In April 2026, Karpathy published a gist -- it's gotten around 17 million views -- describing a personal "wiki" that an LLM maintains for you.
+Beyond skills, there's a bigger question: how do you organize the *broader* context an agent needs?
 
-Three layers: raw sources go in untouched, the LLM curates them into a structured wiki with cross-links, and a schema file governs how it organizes everything.
+Karpathy published a gist in April 2026 describing a personal "wiki" maintained by an LLM. The key insight isn't the schema or the three layers -- it's that the knowledge lives on disk as markdown that agents can grep through. No vector RAG, no embedding index. Just curated text, structured for an agent to navigate.
 
-The key idea: instead of re-deriving knowledge from raw sources via RAG every time you ask a question, you compound it. The wiki gets smarter over time because the LLM is actively maintaining it.
+That clicked for me because I'd already been heading in that direction with a lower-tech version. Two private repos plus per-project repos:
 
-I haven't built mine yet -- it's on the roadmap. But my skill library is the smaller cousin of this idea. Skills are manually curated knowledge that agents load on demand. Karpathy's wiki is the fully automated version.
+The Vault is the truly private one -- personal profile, sensitive notes, anything I wouldn't want leaving my machine. Only local agents touch it.
 
-Transition: Skills capture what you've learned. But how do you plan the work in the first place? That's theme three.
+The Briefcase is less sensitive -- project context, research, writing drafts, business notes. It's still private, but I'm comfortable letting a remote agent (cloud Claude, an EC2 instance, OpenClaw on a remote box) read it. That distinction matters a lot when you start running agents outside your laptop.
+
+Each project gets its own repo. Code lives there. When the agent needs cross-project context -- "how does this relate to the rest of the portfolio?" -- it reads from the Briefcase.
+
+Skills live in their own version-controlled folder, symlinked into ~/.claude/skills so every project has access. That's worked for me at small scale; once you have many skills or share them across teams, you'd want to package them as plugins -- Claude Code's official mechanism for distributing skills + agents + commands together. I'm planning to move there.
+
+The shape is the same as Karpathy's wiki: agent grep over curated markdown, partitioned by sensitivity and audience.
+
+Transition: Skills and context capture what you've learned. But how do you plan the work in the first place?
 -->
 
 ---
 layout: default
 ---
 
-# Planning Is Where the Leverage Is
+# Iterative Planning
 
 - One round of planning, looks fine, ship it to implementation...
-- ...implementation surfaces problems, agent backtracks expensively
-- **More planning up front = cheaper, faster, higher first-try success rate**
-- Iterative planning (credit: Jeffrey Emanuel): once a plan is written, spin up sub-agents (or different models, or a different harness) to critique it, then loop the fixes in
-- 3-5 critique rounds before writing any code
+  - ...implementation surfaces problems, agent backtracks expensively
+- **Iterative planning** (credit: [Jeffrey Emanuel](https://agent-flywheel.com/complete-guide)): once a plan is written, spin up sub-agents (or different models, or a different harness) to critique it, then loop the fixes in
+- **Multiple critique rounds** before writing any code -- iterate until additional rounds stop surfacing significant findings (convergence)
 
-<div class="mt-4 text-sm opacity-70">
+<div class="mt-8 text-center">
 
-The underrated skill: calibrating when a plan is genuinely good vs. **fluent and wrong**.
+*More planning up front → smoother implementation, higher first-try success rate.*
 
 </div>
 
@@ -376,15 +515,15 @@ Plans are cheap. Backtracks are expensive. I'd rather spend twenty minutes plann
 layout: default
 ---
 
-# My SDD Workflow
+# Journey into Spec-Driven Development
 
 - Started with AgentOS -- too verbose. Stripped it to essentials.
 
 <div class="mt-8">
 
-### The pipeline
+### The workflow
 
-1. **Intent** -- what do I actually want?
+1. **Intent** -- what's actually needed?
 2. **Shaping questions** -- agent asks clarifying questions before committing
 3. **Requirements + spec** -- locked down before any code
 4. **Execution plan** -- broken into **parallel waves** of sub-agent tasks
@@ -414,10 +553,10 @@ layout: default
 
 # The Living Spec (OpenSpec-Style)
 
-- Feature specs get **delta-merged** into a domain-organized system spec, then archived
-- That system spec = living architecture documentation + load-bearing context for future planning
-- My `/spec-workflow` borrows from [OpenSpec](https://openspec.pro): `ADDED / MODIFIED / REMOVED` delta-specs synced into a system spec, then archived
-- **Adds beyond OpenSpec:** shaping-questions phase · mandatory human approval gate · tiered sub-agent task sizing · parallel execution waves · tests as their own wave
+- **System spec** = living architecture documentation + load-bearing context for future planning
+- Feature specs get **delta-merged** into the system spec, then archived
+- `/spec` borrows from [OpenSpec](https://openspec.pro): delta-spec synced into the system spec, then archived
+- **Adds beyond OpenSpec:** *mandatory* shaping-questions gate · *mandatory* human approval gate · tiered sub-agent task sizing · parallel execution waves · tests as their own wave
 
 <img src="./assets/diagrams/living-spec.png" class="mx-auto max-h-56" alt="Living spec lifecycle: intent to delta-specs to sync to archive, with living architecture feeding future planning" />
 
@@ -478,11 +617,11 @@ layout: default
   <img src="./assets/diagrams/grep.png" class="mx-auto max-h-20" alt="Agentic grep: list directory, grep / read, follow leads (looping)" />
 </div>
 
-**My take:** point agents at folders, let them grep. Skills + a living spec have been good enough for me.
+Point agents at folders, let them grep.
 
-<div class="text-xs opacity-70">
+<div class="text-xs opacity-70 mt-2">
 
-Middle ground: **Greptile** (YC W24) -- NL-translates code before embedding + code graph. Watch for monorepo scale.
+Worth a look: **[mgrep](https://github.com/mixedbread-ai/mgrep)** (Mixedbread AI) -- semantic, multimodal grep across code, images, and PDFs.
 
 </div>
 
@@ -500,13 +639,12 @@ layout: default
 
 - Agents write tests against mocked values or trivial round-trips -- 100% coverage, 0% confidence
 - **Counter:** a test-validity skill that asks *"what production failure would this test prevent?"* before accepting it
-- Integration tests > unit tests when the bug lives at boundaries
 
 <div class="mt-8">
 
 ### Cross-evaluation
 
-A **separate sub-agent** -- ideally different model or different harness (e.g., Gemini CLI critiquing Claude Code) -- catches what's correlated in your main thread. Best for test sufficiency, security review, edge cases.
+A **separate sub-agent** -- ideally different model or different harness (e.g., Gemini CLI critiquing Claude Code) -- assesses the work with a fresh set of eyes.
 
 </div>
 
@@ -521,7 +659,43 @@ One more pattern that's saved me: have a SECOND agent review the work. Different
 
 Especially worth doing for test sufficiency, security review, and edge-case coverage. The cost is a few minutes of token use; the value is catching a class of bugs that would otherwise ship.
 
-Transition: Speaking of isolation...
+Transition: Tests are one verification loop. They're not the only one -- and increasingly not even the most important.
+-->
+
+---
+layout: default
+---
+
+# Closing the Loop: Verification Surfaces
+
+> *Give the agent eyes on what it built.*
+
+<div class="mt-6">
+
+- **Tests** verify code matches spec (unit + integration; the foundation)
+- **Browser automation** -- [Playwright CLI](https://playwright.dev/docs/cli), Claude Code's [Chrome extension](https://www.anthropic.com/news/claude-for-chrome) -- the agent navigates the rendered app, takes screenshots, clicks buttons, fills forms
+- **iOS Simulator** -- driveable via skill: launch, tap, swipe, screenshot · agent verifies visual + functional correctness without you in the loop
+
+</div>
+
+<div class="mt-4 text-sm opacity-70">
+
+More verification surfaces the agent can drive itself = less time *you* spend being the feedback loop.
+
+</div>
+
+<!--
+Tests are one verification loop -- but they're not the only one, and increasingly not even the most important. The big productivity unlock here is giving the agent ways to *see* what it built, not just check that the bytes match a spec.
+
+For web work, browser automation closes the loop. Playwright CLI is the workhorse -- the agent writes a script, navigates the rendered app, screenshots, asserts. Claude Code also has a Chrome extension now (Claude for Chrome, in research preview) that lets the agent drive the actual browser interactively -- click buttons, fill forms, read the DOM. That changes what "done" feels like, because the agent can verify visually before handing back to me.
+
+For native iOS work, I run a simulator skill -- the agent launches the simulator, taps coordinates, swipes, screenshots, and asserts on visual output. Means I can ask for a feature, the agent builds it, and the agent itself confirms the screen looks right -- not me reloading the simulator twenty times.
+
+API and log surfaces are the third class. The agent calls its own endpoints, reads its own structured logs, watches a dashboard. Same idea: closing the feedback loop without me as the human-in-the-middle.
+
+The bigger principle here: every verification surface the agent can drive itself is one fewer surface where I have to be the feedback loop. Unit tests are necessary, but they verify code-to-spec; they don't verify "the app actually works as a product." That second loop is where verification surfaces earn their keep.
+
+Transition: One more thing about giving agents power -- you also need to think about what they're allowed to touch.
 -->
 
 ---
@@ -530,21 +704,22 @@ layout: default
 
 # Isolation + Permission Limits
 
-YOLO (`--dangerously-skip-permissions`) is fine for a personal sandbox. Production is a different story.
+YOLO (`--dangerously-skip-permissions`) is fine for a personal sandbox. Risky for production.
 
 ### Process isolation
 
 1. **Dev container** (VS Code) -- isolated, still mounts the repo
 2. **macOS VM** (OrbStack / Lume) -- no host access
-3. **EC2 / droplet** -- remote, tear down when done
+3. **Separate machine** (e.g. Mac mini) -- physical isolation, always-on
+4. **EC2 / droplet** -- remote, tear down when done
 
 <div class="mt-6">
 
 ### Hard guardrails (production)
 
 - **Read-only cloud creds** for agents touching prod data
-- **Scoped GitHub PATs** -- repo- and branch-limited
-- **Least-privilege IAM** -- exactly what the task needs
+- **Scoped GitHub PATs** -- repo-limited
+- **Least-privilege IAM**
 
 </div>
 
@@ -566,13 +741,13 @@ layout: default
 
 # Talk to AI at Thought-Speed
 
-> *The unedited version of your thinking is the version AI needs.*
+> *Brain-dump to AI.*
 
 <div class="mt-6">
 
 - Typing forces editing-as-you-think -- you lose half the context
 - Smart dictation (**[Monologue](https://every.to/monologue)** from Every) LLM-cleans transcription: strips ums, rewrites corrections
-- Result: **3x the context shared**, no edit penalty
+- Result: more context shared per turn, no edit penalty
 
 </div>
 
@@ -581,7 +756,6 @@ layout: default
 ### Talking *is* the interface
 
 - Describe the work; the agent runs it -- dispatches sub-agents, calls tools, executes
-- Where this is heading: onboarding new engineers by **talking to an agent** -- machine setup, account provisioning, repo access, first PR
 
 </div>
 
@@ -608,7 +782,7 @@ layout: default
 <div class="mt-6">
 
 - **[Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs)** (Anthropic, April 2026) -- prompt -> mockup -> a **handoff bundle** for Claude Code that carries design intent, not just pixels
-- **[Google Stitch](https://aistudio.google.com)** (in Google AI Studio) -- prompt -> multi-screen prototype -> HTML/CSS or Figma. Gemini-powered, free tier
+- **[Google AI Studio](https://aistudio.google.com/)** -- prompt -> mockup UI for a front-end app · Gemini-powered, free tier
 
 </div>
 
@@ -636,23 +810,35 @@ layout: default
 
 # Staying Current
 
-**Use it daily.** Spin up new tools the week they ship.
+**Daily use; try out new tools as they ship.**
 
-<div class="mt-8">
+<div class="mt-4">
 
 **Follow on X:** Andrej Karpathy · Boris Cherny · Jeffrey Emanuel · Andrew Ng
 
 </div>
 
-<div class="mt-6">
+<div class="mt-4">
 
-**Newsletters:** [Every](https://every.to) (free + paid bundle w/ Monologue) · [The Batch](https://www.deeplearning.ai/the-batch/) (DeepLearning.AI)
+**Newsletters:** [Every](https://every.to) · [The Batch](https://www.deeplearning.ai/the-batch/) · [AI Daily Brief](https://aidailybrief.beehiiv.com/) · [TLDR](https://tldr.tech/)
 
 </div>
 
-<div class="mt-6 text-sm opacity-70">
+<div class="mt-4">
 
-**Play with:** Claude Code / Codex *goals* · `/loop` · `/schedule` · open-source heartbeat patterns
+**Claude Code alternatives:** [OpenClaw](https://github.com/openclaw) · [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+
+</div>
+
+<div class="mt-4 text-sm opacity-70">
+
+**Play with new features + approaches:** `/goal` · `/loop` · `/schedule` · agent-centric onboarding (machine setup, provisioning, repo access -- all by talking to an agent)
+
+</div>
+
+<div class="mt-2 text-sm opacity-70">
+
+**Emerging tech to watch:** Thinking Machines' [Interaction Models](https://thinkingmachines.ai/blog/interaction-models/) (May 2026) -- natively multimodal real-time conversation, with deeper reasoning offloaded to an async background model
 
 </div>
 
@@ -676,14 +862,20 @@ layout: default
 
 <div class="text-xs leading-tight">
 
-| Tool | Entry | Heavy | Best deal vs. API |
+| Tool | Entry | Heavy | Notable value |
 |---|---|---|---|
-| **Claude Code** | $20 | $100 / $200 | **Max $200 ≈ 4-6x** (Opus-heavy) |
-| **ChatGPT / Codex** | $20 | $100 / $200 | **Pro $100 ≈ 5-7x** (Codex-heavy) |
+| **Claude Code** | $20 | $100 / $200 | **Max $200 ≈ 10x+ API value** (Opus-heavy users see more) |
+| **ChatGPT / Codex** | $20 | $100 / $200 | **Pro $100 ≈ 5-7x API value** (Codex-heavy) |
 | **Copilot** | $10 | $39 | Cheapest entry; usage-based June '26 |
 | **Cursor** | $20 | $60 / $200 | Best IDE tab completions |
-| **Kiro** (AWS) | $19 | $38 | Spec-driven IDE, credits |
+| **Kiro** (AWS) | $19 | $38 | Spec-driven IDE, credit-based |
 | **Droid** (Factory) | $20 | $100 / $200 | Multi-model in one harness |
+
+</div>
+
+<div class="mt-4 text-xs opacity-70">
+
+Model providers (Anthropic, OpenAI) discount their own subs heavily vs. raw API pricing. Wrappers (Copilot, Cursor, Kiro, Droid) pass through model costs and can't undercut as deeply.
 
 </div>
 
@@ -733,15 +925,9 @@ layout: default
 </v-click>
 <v-click>
 
-- Use it daily. Follow the people building it.
+- Use it daily. Follow the people building it and building with it.
 
 </v-click>
-
-<div class="mt-4 text-xs opacity-70">
-
-These examples are solo work. The pattern scales; the harder problem at team scale is **shared context ownership**.
-
-</div>
 
 <!--
 Five things to take home.
