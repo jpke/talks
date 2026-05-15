@@ -4,7 +4,7 @@ A collection of presentations. Source lives here; rendered decks deploy automati
 
 ## Index
 
-- **[Becoming an Agentic Engineer](https://jpke.github.io/talks/programming-is-knowledge-management/)** — 15-20 min lightning talk on AI-assisted development. Lessons from a year of working through agents: orchestrator + sub-agents, compound engineering via skills, spec-driven development, and the RAG-vs-grep debate. ([source](programming-is-knowledge-management/))
+- **[Becoming an Agentic Engineer](https://jpke.github.io/talks/becoming-an-agentic-engineer/)** — 15-20 min lightning talk on AI-assisted development. Lessons from a year of working through agents: orchestrator + sub-agents, compound engineering via skills, spec-driven development, and the RAG-vs-grep debate. ([source](becoming-an-agentic-engineer/))
 
 ## How this repo works
 

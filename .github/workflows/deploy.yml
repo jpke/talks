@@ -24,20 +24,20 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: programming-is-knowledge-management/package-lock.json
+          cache-dependency-path: becoming-an-agentic-engineer/package-lock.json
 
       - name: Install dependencies
-        working-directory: programming-is-knowledge-management
+        working-directory: becoming-an-agentic-engineer
         run: npm install
 
       - name: Build deck
-        working-directory: programming-is-knowledge-management
+        working-directory: becoming-an-agentic-engineer
         run: npm run build
 
       - name: Stage site
         run: |
-          mkdir -p _site/programming-is-knowledge-management
-          cp -r programming-is-knowledge-management/dist/* _site/programming-is-knowledge-management/
+          mkdir -p _site/becoming-an-agentic-engineer
+          cp -r becoming-an-agentic-engineer/dist/* _site/becoming-an-agentic-engineer/
           if [ -f index.html ]; then cp index.html _site/index.html; fi
 
       - uses: actions/configure-pages@v4

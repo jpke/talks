@@ -4,7 +4,7 @@ A 15-20 min lightning talk on AI-assisted development for technical peers. Lesso
 
 Title borrows Andrej Karpathy's term from his [Sequoia Ascent 2026 talk](https://karpathy.bearblog.dev/sequoia-ascent-2026/).
 
-**Rendered deck:** [jpke.github.io/talks/programming-is-knowledge-management](https://jpke.github.io/talks/programming-is-knowledge-management/)
+**Rendered deck:** [jpke.github.io/talks/becoming-an-agentic-engineer](https://jpke.github.io/talks/becoming-an-agentic-engineer/)
 
 ## Develop locally
 
