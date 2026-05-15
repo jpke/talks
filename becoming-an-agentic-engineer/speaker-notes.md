@@ -15,7 +15,7 @@
 - Now most of my time goes to planning, shaping intent, curating context, and reviewing output. The syntax is the easy part. The hard part is being a good director.
 - That reframing -- from "I write code" to "I direct the work that produces code" -- is the thread through this entire talk.
 
-*(transition: Once you cross that threshold, the old bottleneck disappears -- and a new one shows up in its place.)*
+*(transition: That's the macro shift. Here's how I've internalized it as a personal operating goal.)*
 
 ## Slide 3 — North Star: Agent-First Mindset (~1 min)
 
@@ -44,16 +44,26 @@
 - The constraint moved from "can I build this?" to "should I build this, and in what order?" That's the line worth internalizing.
 - Decision-making and review become the new constraint. Everything in the rest of this deck -- skills, specs, context engineering, dictation, verification surfaces -- reads as a response to that constraint, not the old one.
 
-*(transition: With that frame in place, let's get into mechanics. The first one is the pattern I run all day.)*
+*(transition: If decision-making is the bottleneck, the first lever is how you actually share context with the agent.)*
 
-## Slide 6 — The Orchestrator Pattern (~1 min)
+## Slide 6 — Talk to AI at Thought-Speed (~1.5 min)
+
+- This might be the single biggest productivity boost I've added all year, and it has nothing to do with the models themselves.
+- Typing forces editing as you think. You start a sentence, decide it's wrong, backspace, retype. The AI ends up seeing a terse line with all the reasoning collapsed out -- and now it has to guess at the intent.
+- Dictation flips that. You talk at the speed you think. You correct yourself out loud, go on tangents. A smart dictation tool -- one that runs the transcription through an LLM, not the OS-level voice-to-text -- cleans it up before the AI ever sees it. Ums get stripped. "Actually no, scratch that, do X instead" becomes just "do X."
+- I use Monologue, from Every -- same folks behind the "compound engineering" framing earlier.
+- Brain-dump to AI. The bigger shift is that *talking is becoming the whole interface*. You describe the work; the agent runs it -- dispatches sub-agents, calls tools, executes.
+
+*(transition: Talking is the interface. Now the question -- who actually does the work? That's the orchestrator pattern.)*
+
+## Slide 7 — The Orchestrator Pattern (~1 min)
 
 - Here's the mental model. One frontier model sits in my main conversation thread -- that's the orchestrator. It plans, reviews, converses with me. It never touches implementation directly.
 - Below it: sub-agents. Workers. They get a brief, they execute, they return results. Think of them as context-less contractors with a well-written SOW.
 - The orchestrator's job is to decompose work, dispatch it, and synthesize results. My job is to give the orchestrator good context and make judgment calls it can't make on its own.
 - This isn't theoretical -- this is how I work in Claude Code every day. The orchestrator spawns sub-agents for research, implementation, testing, and review in parallel.
 
-## Slide 7 — Tiered Intelligence (The Cost Lever) (~1 min)
+## Slide 8 — Tiered Intelligence (The Cost Lever) (~1 min)
 
 - Not every task needs a frontier model. You've got three tiers of intelligence available, and the cost difference is significant.
 - Haiku for mechanical work -- renaming variables, formatting, simple transformations. Fast and cheap. You don't pay Opus prices for a rename.
@@ -63,14 +73,14 @@
 
 *(transition: Now, those sub-agents come in two flavors, and which one you reach for depends on what you're trying to do.)*
 
-## Slide 8 — Two Flavors of Sub-Agent (~1 min)
+## Slide 9 — Two Flavors of Sub-Agent (~1 min)
 
 - Flavor one: generalized, tiered workers. The orchestrator writes them a detailed brief with full context, picks the right model tier, and sends them off to execute. This is your bread and butter for implementation.
 - Flavor two: specialized personas. I run a team of six -- strategist, critic, growth, technical, legal, product -- that bring different lenses to the same problem. They're not for execution. They're for exploring the idea space and stress-testing decisions.
 - The key insight: use generalized agents when you know *what* to build and need it done. Use persona agents when you're not sure *whether* to build it or *how* to approach it. They'll disagree with each other, and that's the point.
 - Both patterns exist: run them as separate sub-agents (parallel, uncorrelated context) or have the orchestrator adopt personas in-context (cheaper, lossier).
 
-## Slide 9 — Sub-Agents: Why Uncorrelated Context Wins (~1 min)
+## Slide 10 — Sub-Agents: Why Uncorrelated Context Wins (~1 min)
 
 - Boris Cherny, who created Claude Code, put it well on the Every / AI & I podcast (May 2025): "the value is actually the uncorrelated context windows where you have these two context windows that don't know about each other."
 - That's the *why* behind the orchestrator pattern. Sub-agents run in their own context window -- when one goes on a long search through a codebase, reads 50 files, or produces verbose output, that pollution stays in its window, not the orchestrator's.
@@ -80,29 +90,18 @@
 
 *(transition: Okay, so you've got the orchestrator pattern. But here's the thing -- none of that compounds unless you capture what you learn. That's where skills come in.)*
 
-## Slide 10 — The Compound Thesis (~1 min)
+## Slide 11 — The Compound Thesis (~1 min)
 
 - There's a concept from the newsletter Every called "compound engineering." The idea is simple: every project should make the next one easier. If you finish a project and the only artifact is the code, you've left value on the table.
 - The artifact that compounds isn't the code -- it's the knowledge an agent can load on demand. How to deploy this kind of app. How to structure this kind of test. What pitfalls exist in this domain. That's the stuff that saves you hours on project N+1.
 - Skills are how repeatable patterns get stored -- markdown files with instructions, patterns, and decision logic that an agent loads when it needs them. Think of them as reusable playbooks.
 
-## Slide 11 — The Skill Lifecycle (~1 min)
+## Slide 12 — The Skill Lifecycle (~1 min)
 
 - Skills aren't static. They have a lifecycle. You pull them from upstream if someone's published something relevant -- but you vet them for safety first. I sometimes have a second model cross-check, since free tiers make second opinions cheap.
 - More often, the agent writes its own skill after we've figured something out together. After working with an agent to figure out a pattern, tell it to encode the workflow as a reusable skill. "That deployment workflow we just did? Encode it." Now it's reusable.
 - Skills update over time. My TestFlight skill has been through dozens of iterations as I've discovered edge cases. The key is treating them like living documents, not write-once artifacts.
 - And you prune. Periodically I have an agent audit the skill library and consolidate. Minimize sprawl -- if you have three overlapping skills, an agent will load all three and get confused.
-
-*(transition: Skills are one way to extend an agent. Let's put them next to the alternatives.)*
-
-## Slide 12 — Extending the Agent: CLIs, MCPs, Skills (~1.5 min)
-
-- Skills are one way to extend an agent, but they sit on a spectrum with two cousins: CLIs and MCPs. Worth grounding the differences because the tradeoffs change how much you can stack before the context window stops working.
-- CLIs are the lightest weight. You write a script with good --help output, hand it to the agent, and the agent figures out usage on demand. Zero startup cost. The agent only pulls usage info when it actually needs to call the tool.
-- MCPs -- Model Context Protocol servers -- are the heaviest. By default, all the tool schemas get loaded into context at startup. A typical setup with five MCP servers can eat 50,000+ tokens before you've sent your first message. There's a benchmark that measured MCP at roughly 35x the token overhead of equivalent CLI tools, with reliability dropping as task complexity went up.
-- Skills sit in the middle but lean toward CLI-like leanness: the registry holds just the name and a one-line description (a few dozen tokens), and the agent pulls the full markdown body only when it decides the skill is relevant. That's why my skill folder can have 40-plus skills and barely cost anything in context.
-- My default: reach for a CLI or a skill first. Use an MCP only when the protocol's actual features matter -- persistent connections, auth handshakes, server-side state, hosted services.
-- Caveat worth naming so the talk ages well: Anthropic shipped MCP Tool Search in 2026, which adds lazy-loading to MCP. The bloat critique is becoming less universal -- but most servers still ship eager, so it's the default behavior you'll hit.
 
 *(transition: Let me make this concrete with what my actual skill library looks like.)*
 
@@ -116,7 +115,18 @@
 - The pattern is always the same: figure it out once, encode it, reuse across N projects.
 - Skills are valuable enough that people sell them. Jeffrey Emanuel runs Jeffrey's Skills.md -- a paid subscription with 70+ Claude Code skills. Proof that accumulated agent-consumable knowledge has real market value.
 
-## Slide 14 — File-System Context (~1.5 min)
+## Slide 14 — Extending the Agent: CLIs, MCPs, Skills (~1.5 min)
+
+- Skills are one way to extend an agent, but they sit on a spectrum with two cousins: CLIs and MCPs. Worth grounding the differences because the tradeoffs change how much you can stack before the context window stops working.
+- CLIs are the lightest weight. You write a script with good --help output, hand it to the agent, and the agent figures out usage on demand. Zero startup cost. The agent only pulls usage info when it actually needs to call the tool.
+- MCPs -- Model Context Protocol servers -- are the heaviest. By default, all the tool schemas get loaded into context at startup. A typical setup with five MCP servers can eat 50,000+ tokens before you've sent your first message. There's a benchmark that measured MCP at roughly 35x the token overhead of equivalent CLI tools, with reliability dropping as task complexity went up.
+- Skills sit in the middle but lean toward CLI-like leanness: the registry holds just the name and a one-line description (a few dozen tokens), and the agent pulls the full markdown body only when it decides the skill is relevant. That's why my skill folder can have 40-plus skills and barely cost anything in context.
+- My default: reach for a CLI or a skill first. Use an MCP only when the protocol's actual features matter -- persistent connections, auth handshakes, server-side state, hosted services.
+- Caveat worth naming so the talk ages well: Anthropic shipped MCP Tool Search in 2026, which adds lazy-loading to MCP. The bloat critique is becoming less universal -- but most servers still ship eager, so it's the default behavior you'll hit.
+
+*(transition: Beyond skills, there's a bigger question -- how do you organize the *broader* context an agent needs?)*
+
+## Slide 15 — File-System Context (~1.5 min)
 
 - Beyond skills, there's a bigger question: how do you organize the *broader* context an agent needs? Two approaches worth knowing.
 - My current approach. Two private repos plus per-project repos. The Vault is the truly private one -- personal profile, sensitive notes, anything I wouldn't want leaving my machine. Only local agents touch it. The Briefcase is less sensitive -- business plans, project context, research, writing. Still private, but I'm comfortable letting a remote agent (cloud Claude, OpenClaw, etc.) read it. That distinction matters a lot when you start running agents outside your laptop.
@@ -125,9 +135,33 @@
 - The other approach worth knowing: Karpathy's LLM Wiki (April 2026 gist). The key insight isn't the schema or the three layers -- it's that the knowledge lives in the file system as markdown an LLM curates and an agent can grep through *or* click through like a navigable wiki. Three layers: a /raw folder for source material, a /wiki folder of LLM-curated cross-linked pages, and a schema/constitution file that governs how the LLM maintains everything.
 - The shape is the same in both approaches: agent-grep over curated markdown, partitioned by sensitivity and audience. The LLM Wiki adds an LLM doing the curation; my version still has me doing most of it manually.
 
-*(transition: Skills and context capture what you've learned. But how do you plan the work in the first place?)*
+*(transition: Once context is organized this way, the big debate is how the agent should pull from it.)*
 
-## Slide 15 — Iterative Planning (~1 min)
+## Slide 16 — Context Engineering: RAG vs. Agentic Grep (~1.5 min)
+
+- The quote is from Boris Cherny on the Latent Space podcast (May 2025). Boris created Claude Code. Anthropic A/B-tested two approaches internally: build a vector RAG index over the codebase, or just let the agent iteratively grep / glob / read files. Agentic search beat vector RAG decisively. They dropped RAG.
+- Look at the major AI coding tools in 2026: Claude Code, Codex CLI, OpenCode, Kiro -- all agentic grep, no vector index. The agent searches with grep, reads files, searches again. Simple, surprisingly effective, no indexing step.
+- Cursor is the notable outlier -- they built a local vector index with tree-sitter and Turbopuffer. Copilot uses a custom-trained embedding model plus an agent.
+- Quick terminology, since these get muddled: "vector search" = "embedding search". "Semantic search" is the goal, not the method. "Hybrid" = BM25 + vectors. Re-ranking is post-retrieval, not retrieval.
+
+## Slide 17 — How Agents Actually Find Code (~1 min)
+
+- Point agents at folders, let them grep.
+- Worth a look: mgrep from Mixedbread AI -- semantic, multimodal grep across code, images, and PDFs.
+- Skills plus a living spec have worked well for me -- the knowledge is pre-curated, not retrieved on the fly. Your mileage may vary at larger scale.
+
+*(transition: Context is where the agent reads from. Design is where new work starts.)*
+
+## Slide 18 — Design to Code (~1 min)
+
+- Another shift: the design phase moved up the stack too. You no longer start in Figma and translate to code by hand.
+- Claude Design launched in April 2026 from Anthropic. Prompt it -- "iOS settings screen for a meditation app" -- and you get a polished mockup you can refine conversationally. The killer feature for agentic coding: it exports a handoff bundle with design intent alongside the assets, so when Claude Code picks it up the agent has context, not just pixels.
+- Google AI Studio is the competing option at aistudio.google.com -- free tier, Gemini-powered. I use it to mock up front-end UIs from a prompt.
+- Both work for two scenarios: starting a new app from a prompt, and refreshing the UI on something you already shipped.
+
+*(transition: Design feeds into planning -- which is where the leverage lives.)*
+
+## Slide 19 — Iterative Planning (~1 min)
 
 - Here's the most expensive mistake I made early on: not planning enough. One round of planning, looks fine, ship it to the agent, and then you watch it go sideways halfway through because it hit an edge case nobody anticipated.
 - The fix is iterative planning, and I picked this up from Jeffrey Emanuel (agent-flywheel.com). Write a plan, then spin up sub-agents -- or a different model entirely -- to critique it. Loop the critiques back in.
@@ -135,36 +169,23 @@
 - Plans are cheap. Backtracks are expensive. I'd rather spend twenty minutes planning than two hours debugging an agent that went down the wrong path.
 - More planning up front leads to smoother implementation, higher first-try success rate.
 
-## Slide 16 — Journey into Spec-Driven Development (~1 min)
+## Slide 20 — Journey into Spec-Driven Development (~1 min)
 
 - I started with a framework called AgentOS for structured planning. It was thorough but way too verbose -- 60-page specs for features that should have been simple.
 - I stripped it down to essentials. Now the workflow is: intent (what's actually needed?), shaping questions (what do I need to decide before writing a spec?), requirements, spec, and then an execution plan broken into parallel waves.
 - The execution plan is the critical piece. Each task is sized so that a context-less sub-agent can pick it up with just the spec and task description. No ambient knowledge required. Tests get their own wave after implementation, so they test real behavior, not mocked assumptions.
 - The whole thing takes maybe 15-20 minutes of planning for a feature that would take a few hours to implement. That ratio has been worth it every single time.
 
-## Slide 17 — The Living Spec (OpenSpec-Style) (~1 min)
+## Slide 21 — The Living Spec (OpenSpec-Style) (~1 min)
 
 - Individual feature specs are useful, but they rot fast. A week later, the spec says one thing and the code says another.
 - The fix: the system spec becomes living architecture documentation -- and, critically, load-bearing context for future planning. Feature specs get delta-merged into the system spec, then archived.
 - This mirrors a pattern from OpenSpec: feature specs produce `ADDED/MODIFIED/REMOVED` deltas that sync into the system spec. My workflow adds a *mandatory* shaping-questions gate and a *mandatory* human approval gate so I can review what's changing in the canonical doc. (OpenSpec's explore phase is optional; mine isn't.)
 - The payoff is that when I start planning the next feature, the agent loads the system spec and already knows the current architecture. No re-discovery, no stale assumptions.
 
-*(transition: While we're on context engineering -- let me address the elephant in the room. Everyone asks about RAG.)*
+*(transition: Specs handle the *intent* side. The other half is verifying what comes back. That starts with tests.)*
 
-## Slide 18 — Context Engineering: RAG vs. Agentic Grep (~1.5 min)
-
-- The quote is from Boris Cherny on the Latent Space podcast (May 2025). Boris created Claude Code. Anthropic A/B-tested two approaches internally: build a vector RAG index over the codebase, or just let the agent iteratively grep / glob / read files. Agentic search beat vector RAG decisively. They dropped RAG.
-- Look at the major AI coding tools in 2026: Claude Code, Codex CLI, OpenCode, Kiro -- all agentic grep, no vector index. The agent searches with grep, reads files, searches again. Simple, surprisingly effective, no indexing step.
-- Cursor is the notable outlier -- they built a local vector index with tree-sitter and Turbopuffer. Copilot uses a custom-trained embedding model plus an agent.
-- Quick terminology, since these get muddled: "vector search" = "embedding search". "Semantic search" is the goal, not the method. "Hybrid" = BM25 + vectors. Re-ranking is post-retrieval, not retrieval.
-
-## Slide 19 — How Agents Actually Find Code (~1 min)
-
-- Point agents at folders, let them grep.
-- Worth a look: mgrep from Mixedbread AI -- semantic, multimodal grep across code, images, and PDFs.
-- Skills plus a living spec have worked well for me -- the knowledge is pre-curated, not retrieved on the fly. Your mileage may vary at larger scale.
-
-## Slide 20 — Testing Pitfalls: "Tests Passed, Feature Broken" (~1.5 min)
+## Slide 22 — Testing Pitfalls: "Tests Passed, Feature Broken" (~1.5 min)
 
 - This one burned me. Agents will happily write tests that assert mocked values or trivial round-trips. You get 100% coverage and zero confidence. The tests pass, the feature is broken, and you don't find out until production.
 - The fix is a test-validity skill that asks one question before accepting any test: "What production failure would this test prevent?" If the answer is "none" or "it just checks the mock returns what I told it to return," the test gets rewritten.
@@ -173,7 +194,7 @@
 
 *(transition: Tests are one verification loop. They're not the only one -- and increasingly not even the most important.)*
 
-## Slide 21 — Closing the Loop: Verification Surfaces (~1.5 min)
+## Slide 23 — Closing the Loop: Verification Surfaces (~1.5 min)
 
 - Tests are one verification loop -- but they're not the only one, and increasingly not even the most important. The bigger unlock is giving the agent ways to *see* what it built, not just check that bytes match a spec.
 - Browser automation closes the loop for web work. Playwright CLI is the workhorse -- the agent writes a script, navigates the rendered app, screenshots, asserts. Claude Code's Chrome extension (Claude for Chrome, in research preview) lets the agent drive the actual browser interactively -- click, fill forms, read the DOM.
@@ -182,32 +203,13 @@
 
 *(transition: One more thing about giving agents power -- you also need to think about what they're allowed to touch.)*
 
-## Slide 22 — Isolation + Permission Limits (~1.5 min)
+## Slide 24 — Isolation + Permission Limits (~1.5 min)
 
 - Full disclosure: I run Claude Code with `--dangerously-skip-permissions` on my personal machine. That's YOLO mode. No permission prompts, no confirmation dialogs. It hasn't bitten me yet, knock on wood.
 - I'm not recommending that for everyone, and I definitely don't recommend it near anything production-facing. Risky for production. There are two axes to think about: process isolation and permission scope.
 - Process isolation rungs: VS Code dev containers isolate the agent but still mount the repo. OrbStack or Lume macOS VMs give the agent no host access. A separate machine (e.g. Mac mini) gives you physical isolation and an always-on agent host. Or go fully remote -- EC2 or DigitalOcean droplet, and you can tear it down when you're done.
 - Hard guardrails for production: read-only cloud credentials for anything touching prod data. Scoped GitHub PATs -- repo-limited. Least-privilege IAM. The pattern: don't rely on the agent to behave; enforce constraints at the credential level.
 - The point isn't which rung you pick. It's that you think about blast radius before handing an agent write access to anything that matters.
-
-## Slide 23 — Talk to AI at Thought-Speed (~1.5 min)
-
-- This might be the single biggest productivity boost I've added all year, and it has nothing to do with the models themselves.
-- Typing forces editing as you think. You start a sentence, decide it's wrong, backspace, retype. The AI ends up seeing a terse line with all the reasoning collapsed out -- and now it has to guess at the intent.
-- Dictation flips that. You talk at the speed you think. You correct yourself out loud, go on tangents. A smart dictation tool -- one that runs the transcription through an LLM, not the OS-level voice-to-text -- cleans it up before the AI ever sees it. Ums get stripped. "Actually no, scratch that, do X instead" becomes just "do X."
-- I use Monologue, from Every -- same folks behind the "compound engineering" framing earlier.
-- Brain-dump to AI. The bigger shift is that *talking is becoming the whole interface*. You describe the work; the agent runs it -- dispatches sub-agents, calls tools, executes.
-
-*(transition: One more step that moved up the stack -- the design phase.)*
-
-## Slide 24 — Design to Code: The New Front Door (~1 min)
-
-- Another shift: the design phase moved up the stack too. You no longer start in Figma and translate to code by hand.
-- Claude Design launched in April 2026 from Anthropic. Prompt it -- "iOS settings screen for a meditation app" -- and you get a polished mockup you can refine conversationally. The killer feature for agentic coding: it exports a handoff bundle with design intent alongside the assets, so when Claude Code picks it up the agent has context, not just pixels.
-- Google AI Studio is the competing option at aistudio.google.com -- free tier, Gemini-powered. I use it to mock up front-end UIs from a prompt.
-- Both work for two scenarios: starting a new app from a prompt, and refreshing the UI on something you already shipped.
-
-*(transition: One more thing -- staying current.)*
 
 ## Slide 25 — Staying Current (~1 min)
 

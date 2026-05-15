@@ -57,7 +57,7 @@ A year ago I was writing most of my code by hand and using AI for autocomplete a
 
 That reframing -- from "I write code" to "I direct the work that produces code" -- is the thread through this entire talk.
 
-Transition: Once you cross that threshold, the old bottleneck disappears -- and a new one shows up in its place.
+Transition: That's the macro shift. Here's how I've internalized it as a personal operating goal.
 -->
 
 ---
@@ -157,7 +157,43 @@ A year ago, my limiting factor was implementation speed. How fast could I write 
 
 That's the line worth internalizing. Decision-making and review become the constraint. Everything in the rest of this deck -- skills, specs, context engineering, dictation, verification surfaces -- reads as a response to that constraint, not the old one. Most of it is about removing friction from the *decision-making* layer, not the typing layer.
 
-Transition: With that frame in place, let's get into mechanics. The first one is the pattern I run all day.
+Transition: If decision-making is the bottleneck, the first lever is how you actually share context with the agent.
+-->
+
+---
+layout: default
+---
+
+# Talk to AI at Thought-Speed
+
+> *Brain-dump to AI.*
+
+<div class="mt-6">
+
+- Typing forces editing-as-you-think -- you lose half the context
+- Smart dictation (**[Monologue](https://every.to/monologue)** from Every) LLM-cleans transcription: strips ums, rewrites corrections
+- Result: more context shared per turn, no edit penalty
+
+</div>
+
+<div class="mt-4">
+
+### Talking *is* the interface
+
+- Describe the work; the agent runs it -- dispatches sub-agents, calls tools, executes
+
+</div>
+
+<!--
+This might be the single biggest productivity boost I've added in the last year, and it has nothing to do with the models themselves.
+
+Typing forces you to edit as you think. You start a sentence, decide it's wrong, backspace, retype. By the time the AI sees your message, you've collapsed three thoughts into one terse line -- and the AI is now guessing at the reasoning behind it.
+
+Dictation flips that. You talk at the speed you think. You correct yourself out loud. You go on tangents. And then a smart dictation tool -- one that runs the transcription through an LLM, not the OS-level voice-to-text -- cleans it up before the AI ever sees it. Ums get stripped. "Actually no, scratch that, do X instead" becomes just "do X." Mid-sentence reversals get rewritten.
+
+The bigger shift is that talking is increasingly the *whole* interface. The agent does the implementation, calls tools, dispatches sub-agents. You describe what you want and the agent runs the work. There was a viral X thread recently about a new engineer at a ~100-person company who was onboarded entirely by talking to an agent -- the agent set up his machine, his accounts, his repos. That's where this is heading.
+
+Transition: Talking is the interface. Now the question -- who actually does the work? That's the orchestrator pattern.
 -->
 
 ---
@@ -352,52 +388,6 @@ Skills update over time. My TestFlight skill has been through dozens of iteratio
 
 And you prune. Periodically I have an agent audit the skill library and consolidate. Sprawl is the enemy -- if you have three overlapping skills, an agent will load all three and get confused.
 
-Transition: Skills are one way to extend an agent. Let's put them next to the alternatives.
--->
-
----
-layout: default
----
-
-# Extending the Agent: CLIs · MCPs · Skills
-
-<div class="text-sm leading-tight mt-4">
-
-| | Loaded into context | Setup cost | Best for |
-|---|---|---|---|
-| **CLI** | Lazy (`--help` on demand) | Medium | Repeatable workflows the agent invokes via shell |
-| **MCP** | Eager (all tool schemas at startup) | High | Persistent connections, auth, server-side state |
-| **Skill** | Lazy (name + 1-line desc; full body on demand) | Easy | Encoded patterns, decision logic, prompts |
-
-</div>
-
-<div class="mt-6">
-
-- **MCPs bloat context fast** -- one ~5-server setup measured at **~55K tokens** before the first turn ([35x the overhead of equivalent CLIs](https://www.mindstudio.ai/blog/mcp-vs-cli-agentic-workflows-token-overhead-reliability))
-- **Skills and CLIs both stay lean** -- the agent reads them only when relevant
-- Reach for a CLI or skill; use an MCP only when the protocol's persistent connection / auth / state is actually needed
-
-</div>
-
-<div class="mt-2 text-xs opacity-70">
-
-Anthropic's *MCP Tool Search* (2026) adds lazy-loading -- so "MCP = bloat" is becoming less universal. But most servers still ship eager.
-
-</div>
-
-<!--
-Skills are one way to extend an agent, but they sit on a spectrum with two cousins: CLIs and MCPs. Worth grounding the differences because the tradeoffs change how much you can stack before the context window stops working.
-
-CLIs are the lightest weight. You write a script with good --help output, hand it to the agent, and the agent figures out usage on demand. Zero startup cost. The agent only pulls usage info when it actually needs to call the tool.
-
-MCPs -- Model Context Protocol servers -- are the heaviest. By default, all the tool schemas get loaded into context at startup. A typical setup with five MCP servers can eat 50,000+ tokens before you've sent your first message. There's a benchmark that measured MCP at roughly 35x the token overhead of equivalent CLI tools, with reliability dropping as task complexity went up.
-
-Skills sit in the middle but lean toward CLI-like leanness: the registry holds just the name and a one-line description (a few dozen tokens), and the agent pulls the full markdown body only when it decides the skill is relevant. That's why my skill folder can have 40-plus skills and barely cost anything in context.
-
-My default: reach for a CLI or a skill first. Use an MCP only when the protocol's actual features matter -- persistent connections, auth handshakes, server-side state, hosted services. There's a saying that's been going around: MCPs are the hands, skills are the brain, CLIs are the shell.
-
-Caveat worth naming so the talk ages well: Anthropic shipped MCP Tool Search in 2026, which adds lazy-loading to MCP. The bloat critique is becoming less universal -- but most servers still ship eager, so it's the default behavior you'll hit.
-
 Transition: Let me make this concrete with what my actual skill library looks like.
 -->
 
@@ -446,6 +436,52 @@ The pattern is always the same: figure it out once, encode it, reuse across N pr
 layout: default
 ---
 
+# Extending the Agent: CLIs · MCPs · Skills
+
+<div class="text-sm leading-tight mt-4">
+
+| | Loaded into context | Setup cost | Best for |
+|---|---|---|---|
+| **CLI** | Lazy (`--help` on demand) | Medium | Repeatable workflows the agent invokes via shell |
+| **MCP** | Eager (all tool schemas at startup) | High | Persistent connections, auth, server-side state |
+| **Skill** | Lazy (name + 1-line desc; full body on demand) | Easy | Encoded patterns, decision logic, prompts |
+
+</div>
+
+<div class="mt-6">
+
+- **MCPs bloat context fast** -- one ~5-server setup measured at **~55K tokens** before the first turn ([35x the overhead of equivalent CLIs](https://www.mindstudio.ai/blog/mcp-vs-cli-agentic-workflows-token-overhead-reliability))
+- **Skills and CLIs both stay lean** -- the agent reads them only when relevant
+- Reach for a CLI or skill; use an MCP only when the protocol's persistent connection / auth / state is actually needed
+
+</div>
+
+<div class="mt-2 text-xs opacity-70">
+
+Anthropic's *MCP Tool Search* (2026) adds lazy-loading -- so "MCP = bloat" is becoming less universal. But most servers still ship eager.
+
+</div>
+
+<!--
+Skills are one way to extend an agent, but they sit on a spectrum with two cousins: CLIs and MCPs. Worth grounding the differences because the tradeoffs change how much you can stack before the context window stops working.
+
+CLIs are the lightest weight. You write a script with good --help output, hand it to the agent, and the agent figures out usage on demand. Zero startup cost. The agent only pulls usage info when it actually needs to call the tool.
+
+MCPs -- Model Context Protocol servers -- are the heaviest. By default, all the tool schemas get loaded into context at startup. A typical setup with five MCP servers can eat 50,000+ tokens before you've sent your first message. There's a benchmark that measured MCP at roughly 35x the token overhead of equivalent CLI tools, with reliability dropping as task complexity went up.
+
+Skills sit in the middle but lean toward CLI-like leanness: the registry holds just the name and a one-line description (a few dozen tokens), and the agent pulls the full markdown body only when it decides the skill is relevant. That's why my skill folder can have 40-plus skills and barely cost anything in context.
+
+My default: reach for a CLI or a skill first. Use an MCP only when the protocol's actual features matter -- persistent connections, auth handshakes, server-side state, hosted services. There's a saying that's been going around: MCPs are the hands, skills are the brain, CLIs are the shell.
+
+Caveat worth naming so the talk ages well: Anthropic shipped MCP Tool Search in 2026, which adds lazy-loading to MCP. The bloat critique is becoming less universal -- but most servers still ship eager, so it's the default behavior you'll hit.
+
+Transition: Beyond skills, there's a bigger question -- how do you organize the *broader* context an agent needs?
+-->
+
+---
+layout: default
+---
+
 # File-System Context
 
 ### Current approach
@@ -481,7 +517,101 @@ Skills live in their own version-controlled folder, symlinked into ~/.claude/ski
 
 The shape is the same as Karpathy's wiki: agent grep over curated markdown, partitioned by sensitivity and audience.
 
-Transition: Skills and context capture what you've learned. But how do you plan the work in the first place?
+Transition: Once context is organized this way, the big debate is how the agent should pull from it.
+-->
+
+---
+layout: default
+---
+
+# Context Engineering: RAG vs. Agentic Grep
+
+> *"Outperformed everything, by a lot."*
+
+<div class="text-sm opacity-70 -mt-2">
+
+-- Boris Cherny (creator of Claude Code) on Anthropic's internal test of letting an agent iteratively `grep` + `read` the codebase vs. building a vector RAG index. **Agentic search won decisively.** Latent Space, May 2025.
+
+</div>
+
+<div class="mt-8">
+
+**Agentic grep:** Claude Code is the canonical example (Anthropic confirmed dropping RAG). Most newer agentic CLIs (Codex, OpenCode, Kiro) appear to follow the same pattern.
+
+**Vector RAG:** Cursor (local index, tree-sitter + Turbopuffer) · Copilot (custom embedding model + agent)
+
+</div>
+
+<!--
+Quick terminology check, because these terms get muddled. "Vector search" and "embedding search" are the same thing. "Semantic search" is the goal, not the method -- you can get semantic results without vectors. "Hybrid" means BM25 plus vectors. Re-ranking is post-retrieval, not retrieval.
+
+Here's what's interesting: look at the major AI coding tools in 2026. Claude Code, Codex CLI, OpenCode, Kiro -- they all use agentic grep. No vector index. The agent searches the codebase with grep, reads files, searches again. It's simple, it's surprisingly effective, and it doesn't require an indexing step.
+
+Cursor is the notable outlier -- they built a local vector index with tree-sitter and Turbopuffer. Copilot uses a custom-trained embedding model plus an agent.
+
+Boris Cherny, who created Claude Code, said on the Latent Space podcast that Anthropic tried RAG internally and dropped it. Agentic search "outperformed everything, by a lot."
+-->
+
+---
+layout: default
+---
+
+# How Agents Actually Find Code
+
+<div class="mt-4">
+  <div class="text-sm opacity-70 mb-1">Vector RAG</div>
+  <img src="./assets/diagrams/rag.png" class="mx-auto mb-4 max-h-20" alt="Vector RAG: index codebase, embed query, top-k chunks, stuff into prompt" />
+  <div class="text-sm opacity-70 mb-1">Agentic grep</div>
+  <img src="./assets/diagrams/grep.png" class="mx-auto max-h-20" alt="Agentic grep: list directory, grep / read, follow leads (looping)" />
+</div>
+
+Point agents at folders, let them grep.
+
+<div class="text-xs opacity-70 mt-2">
+
+Worth a look: **[mgrep](https://github.com/mixedbread-ai/mgrep)** (Mixedbread AI) -- semantic, multimodal grep across code, images, and PDFs.
+
+</div>
+
+<!--
+The interesting middle ground is Greptile -- a YC company that translates code to natural language before embedding and builds a code graph on top. That's worth watching, especially at monorepo scale where grep gets slow.
+
+My take: point agents at folders and let them grep. Skills plus a living spec have been good enough for me -- the knowledge is pre-curated, not retrieved on the fly. Your mileage may vary at larger scale.
+
+Transition: Context is where the agent reads from. Design is where new work starts.
+-->
+
+---
+layout: default
+---
+
+# Design to Code
+
+> *Mockups are now an LLM call away from production code.*
+
+<div class="mt-6">
+
+- **[Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs)** (Anthropic, April 2026) -- prompt -> mockup -> a **handoff bundle** for Claude Code that carries design intent, not just pixels
+- **[Google AI Studio](https://aistudio.google.com/)** -- prompt -> mockup UI for a front-end app · Gemini-powered, free tier
+
+</div>
+
+<div class="mt-6 text-sm opacity-70">
+
+Works for **new builds** and **UI refreshes**: design with prompts, hand the code to your agent to wire into the app.
+
+</div>
+
+<!--
+Another shift: the design phase moved up the stack too. You no longer need to start in Figma and translate to code by hand.
+
+Claude Design launched in April 2026 from Anthropic. You prompt it -- "iOS settings screen for a meditation app" -- and you get a polished mockup that you can refine conversationally. The killer feature for agentic coding: it exports a handoff bundle that includes design intent alongside the assets, so when Claude Code picks it up, the agent has context, not just pixels.
+
+Google Stitch is the competing option, inside Google AI Studio. Free tier, Gemini-powered, generates interactive multi-screen prototypes. Exports HTML/CSS or pushes to Figma.
+
+Both work for two scenarios: starting a new app from a prompt, and refreshing the UI on something you already shipped. I've used Claude Design to mock up new app concepts and then handed the bundle to Claude Code to do the SwiftUI implementation. Saves a lot of design-to-code translation friction.
+
+Transition: Design feeds into planning -- which is where the leverage lives.
 -->
 
 ---
@@ -569,66 +699,7 @@ This mirrors a pattern from OpenSpec: feature specs produce ADDED/MODIFIED/REMOV
 
 The payoff is that when I start planning the next feature, the agent loads the system spec and already knows the current architecture. No re-discovery, no stale assumptions.
 
-Transition: While we're on context engineering -- let me address the elephant in the room. Everyone asks about RAG.
--->
-
----
-layout: default
----
-
-# Context Engineering: RAG vs. Agentic Grep
-
-> *"Outperformed everything, by a lot."*
-
-<div class="text-sm opacity-70 -mt-2">
-
--- Boris Cherny (creator of Claude Code) on Anthropic's internal test of letting an agent iteratively `grep` + `read` the codebase vs. building a vector RAG index. **Agentic search won decisively.** Latent Space, May 2025.
-
-</div>
-
-<div class="mt-8">
-
-**Agentic grep:** Claude Code is the canonical example (Anthropic confirmed dropping RAG). Most newer agentic CLIs (Codex, OpenCode, Kiro) appear to follow the same pattern.
-
-**Vector RAG:** Cursor (local index, tree-sitter + Turbopuffer) · Copilot (custom embedding model + agent)
-
-</div>
-
-<!--
-Quick terminology check, because these terms get muddled. "Vector search" and "embedding search" are the same thing. "Semantic search" is the goal, not the method -- you can get semantic results without vectors. "Hybrid" means BM25 plus vectors. Re-ranking is post-retrieval, not retrieval.
-
-Here's what's interesting: look at the major AI coding tools in 2026. Claude Code, Codex CLI, OpenCode, Kiro -- they all use agentic grep. No vector index. The agent searches the codebase with grep, reads files, searches again. It's simple, it's surprisingly effective, and it doesn't require an indexing step.
-
-Cursor is the notable outlier -- they built a local vector index with tree-sitter and Turbopuffer. Copilot uses a custom-trained embedding model plus an agent.
-
-Boris Cherny, who created Claude Code, said on the Latent Space podcast that Anthropic tried RAG internally and dropped it. Agentic search "outperformed everything, by a lot."
--->
-
----
-layout: default
----
-
-# How Agents Actually Find Code
-
-<div class="mt-4">
-  <div class="text-sm opacity-70 mb-1">Vector RAG</div>
-  <img src="./assets/diagrams/rag.png" class="mx-auto mb-4 max-h-20" alt="Vector RAG: index codebase, embed query, top-k chunks, stuff into prompt" />
-  <div class="text-sm opacity-70 mb-1">Agentic grep</div>
-  <img src="./assets/diagrams/grep.png" class="mx-auto max-h-20" alt="Agentic grep: list directory, grep / read, follow leads (looping)" />
-</div>
-
-Point agents at folders, let them grep.
-
-<div class="text-xs opacity-70 mt-2">
-
-Worth a look: **[mgrep](https://github.com/mixedbread-ai/mgrep)** (Mixedbread AI) -- semantic, multimodal grep across code, images, and PDFs.
-
-</div>
-
-<!--
-The interesting middle ground is Greptile -- a YC company that translates code to natural language before embedding and builds a code graph on top. That's worth watching, especially at monorepo scale where grep gets slow.
-
-My take: point agents at folders and let them grep. Skills plus a living spec have been good enough for me -- the knowledge is pre-curated, not retrieved on the fly. Your mileage may vary at larger scale.
+Transition: Specs handle the *intent* side. The other half is verifying what comes back. That starts with tests.
 -->
 
 ---
@@ -733,75 +804,6 @@ Process isolation: VS Code dev containers isolate the agent but still mount the 
 Permission limits are the other axis, and they matter even more for production. Read-only credentials for anything touching prod data. Scoped GitHub PATs -- fine-grained tokens limited to specific repos or branches. Least-privilege IAM roles where the agent gets exactly what the task needs and nothing more. The pattern: don't rely on the agent to behave; enforce constraints at the credential level.
 
 The point isn't which rung you pick. It's that you think about blast radius before handing an agent write access to anything that matters.
--->
-
----
-layout: default
----
-
-# Talk to AI at Thought-Speed
-
-> *Brain-dump to AI.*
-
-<div class="mt-6">
-
-- Typing forces editing-as-you-think -- you lose half the context
-- Smart dictation (**[Monologue](https://every.to/monologue)** from Every) LLM-cleans transcription: strips ums, rewrites corrections
-- Result: more context shared per turn, no edit penalty
-
-</div>
-
-<div class="mt-4">
-
-### Talking *is* the interface
-
-- Describe the work; the agent runs it -- dispatches sub-agents, calls tools, executes
-
-</div>
-
-<!--
-This might be the single biggest productivity boost I've added in the last year, and it has nothing to do with the models themselves.
-
-Typing forces you to edit as you think. You start a sentence, decide it's wrong, backspace, retype. By the time the AI sees your message, you've collapsed three thoughts into one terse line -- and the AI is now guessing at the reasoning behind it.
-
-Dictation flips that. You talk at the speed you think. You correct yourself out loud. You go on tangents. And then a smart dictation tool -- one that runs the transcription through an LLM, not the OS-level voice-to-text -- cleans it up before the AI ever sees it. Ums get stripped. "Actually no, scratch that, do X instead" becomes just "do X." Mid-sentence reversals get rewritten.
-
-The bigger shift is that talking is increasingly the *whole* interface. The agent does the implementation, calls tools, dispatches sub-agents. You describe what you want and the agent runs the work. There was a viral X thread recently about a new engineer at a ~100-person company who was onboarded entirely by talking to an agent -- the agent set up his machine, his accounts, his repos. That's where this is heading.
-
-Transition: One more step that's moving up the stack: the design phase.
--->
-
----
-layout: default
----
-
-# Design to Code: The New Front Door
-
-> *Mockups are now an LLM call away from production code.*
-
-<div class="mt-6">
-
-- **[Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs)** (Anthropic, April 2026) -- prompt -> mockup -> a **handoff bundle** for Claude Code that carries design intent, not just pixels
-- **[Google AI Studio](https://aistudio.google.com/)** -- prompt -> mockup UI for a front-end app · Gemini-powered, free tier
-
-</div>
-
-<div class="mt-6 text-sm opacity-70">
-
-Works for **new builds** and **UI refreshes**: design with prompts, hand the code to your agent to wire into the app.
-
-</div>
-
-<!--
-Another shift: the design phase moved up the stack too. You no longer need to start in Figma and translate to code by hand.
-
-Claude Design launched in April 2026 from Anthropic. You prompt it -- "iOS settings screen for a meditation app" -- and you get a polished mockup that you can refine conversationally. The killer feature for agentic coding: it exports a handoff bundle that includes design intent alongside the assets, so when Claude Code picks it up, the agent has context, not just pixels.
-
-Google Stitch is the competing option, inside Google AI Studio. Free tier, Gemini-powered, generates interactive multi-screen prototypes. Exports HTML/CSS or pushes to Figma.
-
-Both work for two scenarios: starting a new app from a prompt, and refreshing the UI on something you already shipped. I've used Claude Design to mock up new app concepts and then handed the bundle to Claude Code to do the SwiftUI implementation. Saves a lot of design-to-code translation friction.
-
-Transition: One more thing -- staying current.
 -->
 
 ---
